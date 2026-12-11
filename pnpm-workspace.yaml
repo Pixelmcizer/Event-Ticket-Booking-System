@@ -1,0 +1,9 @@
+packages:
+  - "shared"
+  - "frontend"
+  - "backend"
+
+verifyDepsBeforeRun: false
+
+allowBuilds:
+  esbuild: true
