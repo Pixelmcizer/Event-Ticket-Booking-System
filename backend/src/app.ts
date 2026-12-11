@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import type { HealthCheck } from "@venuza/shared";
+import { authRouter } from "@/features/auth/auth.routes";
+import { errorHandler } from "@/middleware/error.middleware";
 
 export const app = express();
 
@@ -14,3 +16,7 @@ app.get("/health", (_req, res) => {
   };
   res.json(payload);
 });
+
+app.use("/api", authRouter);
+
+app.use(errorHandler);

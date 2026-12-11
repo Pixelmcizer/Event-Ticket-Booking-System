@@ -7,11 +7,38 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum Role {
+  USER
+  ADMIN
+}
+
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  password  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  uid                   String    @id @default(uuid())
+  email                 String    @unique
+  password              String
+  role                  Role      @default(USER)
+  deletedAt             DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  apiRateLimitTokens    Float     @default(100)
+  apiRateLimitUpdatedAt DateTime  @default(now()) @db.Timestamptz
+
+  sessions Session[]
+}
+
+// this session to keep the access and refresh token for the users,
+// this stores the refresh token of the users and then we can create access token for this
+// and when access_token expire nut refresh_token is available then create a new one
+
+model Session {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [uid], onDelete: Cascade)
+
+  @@index([userId])
 }
