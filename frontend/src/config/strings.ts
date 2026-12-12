@@ -1,1 +1,33 @@
-export const strings = {} as const;
+export const strings = {
+  appName: "Venuza",
+  auth: {
+    loginTitle: "Sign in to Venuza",
+    loginSubtitle: "Book upcoming concerts, sports, and live events.",
+    registerTitle: "Create your account",
+    registerSubtitle: "Start booking tickets in seconds.",
+    signInTab: "Sign In",
+    createAccountTab: "Create Account",
+    authModeAria: "Auth mode",
+    emailLabel: "Email",
+    emailPlaceholder: "you@example.com",
+    passwordLabel: "Password",
+    passwordPlaceholderLogin: "Enter your password",
+    passwordPlaceholderRegister: "At least 8 characters",
+    confirmPasswordLabel: "Confirm password",
+    confirmPasswordPlaceholder: "Re-enter your password",
+    showPasswordAria: "Show password",
+    hidePasswordAria: "Hide password",
+    signInButton: "Sign In",
+    createAccountButton: "Create Account",
+    sideImageAlt: "Venuza live events",
+    errors: {
+      invalidCredentials: "Please check your credentials",
+      invalidDetails: "Please check your details",
+      passwordMismatch: "Passwords do not match",
+    },
+  },
+  toast: {
+    retryAria: "Retry action",
+    closeAria: "Close notification",
+  },
+} as const;

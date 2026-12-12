@@ -16,6 +16,7 @@ coverage/
 
 # Logs
 *.log
+log.txt
 pnpm-debug.log*
 npm-debug.log*
 

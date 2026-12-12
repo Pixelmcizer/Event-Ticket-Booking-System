@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { Role } from "@prisma/client";
-import type { AuthPayload, LoginInput, RegisterInput } from "@venuza/shared";
+import type { authTypes } from "@venuza/shared";
 import { shared_enums } from "@venuza/shared";
 import { env } from "@/config/env";
 import { prisma } from "@/config/prisma";
@@ -16,7 +16,7 @@ async function issueAuthSession(user: {
   uid: string;
   email: string;
   role: Role;
-}): Promise<AuthPayload> {
+}): Promise<authTypes.AuthPayload> {
   const refreshToken = crypto.randomBytes(32).toString("hex");
   const tokenHash = crypto
     .createHash("sha256")
@@ -47,7 +47,9 @@ async function issueAuthSession(user: {
   };
 }
 
-export async function registerUser(input: RegisterInput): Promise<AuthPayload> {
+export async function registerUser(
+  input: authTypes.Register,
+): Promise<authTypes.AuthPayload> {
   const existing = await prisma.user.findUnique({
     where: { email: input.email },
   });
@@ -74,7 +76,9 @@ export async function registerUser(input: RegisterInput): Promise<AuthPayload> {
   return issueAuthSession(user);
 }
 
-export async function loginUser(input: LoginInput): Promise<AuthPayload> {
+export async function loginUser(
+  input: authTypes.Login,
+): Promise<authTypes.AuthPayload> {
   const user = await prisma.user.findUnique({
     where: { email: input.email },
     select: {

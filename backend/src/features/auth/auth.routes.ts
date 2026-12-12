@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { api_endpoints, LoginSchema, RegisterSchema } from "@venuza/shared";
+import { api_endpoints, authSchema } from "@venuza/shared";
 import {
   loginController,
   registerController,
@@ -10,12 +10,12 @@ export const authRouter = Router();
 
 authRouter.post(
   api_endpoints.AUTH.REGISTER.path,
-  validateBody(RegisterSchema),
+  validateBody(authSchema.RegisterSchema),
   registerController,
 );
 
 authRouter.post(
   api_endpoints.AUTH.LOGIN.path,
-  validateBody(LoginSchema),
+  validateBody(authSchema.LoginSchema),
   loginController,
 );

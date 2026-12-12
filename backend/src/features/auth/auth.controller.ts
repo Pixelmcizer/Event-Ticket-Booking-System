@@ -1,16 +1,11 @@
 import crypto from "node:crypto";
 import type { NextFunction, Request, Response } from "express";
-import type {
-  api_type,
-  AuthPayload,
-  LoginInput,
-  RegisterInput,
-} from "@venuza/shared";
+import type { api_type, authTypes } from "@venuza/shared";
 import { loginUser, registerUser } from "@/features/auth/auth.service";
 
 export async function registerController(
-  req: Request<unknown, unknown, RegisterInput>,
-  res: Response<api_type.ApiResponse<AuthPayload>>,
+  req: Request<unknown, unknown, authTypes.Register>,
+  res: Response<api_type.ApiResponse<authTypes.AuthPayload>>,
   next: NextFunction,
 ) {
   try {
@@ -28,8 +23,8 @@ export async function registerController(
 }
 
 export async function loginController(
-  req: Request<unknown, unknown, LoginInput>,
-  res: Response<api_type.ApiResponse<AuthPayload>>,
+  req: Request<unknown, unknown, authTypes.Login>,
+  res: Response<api_type.ApiResponse<authTypes.AuthPayload>>,
   next: NextFunction,
 ) {
   try {

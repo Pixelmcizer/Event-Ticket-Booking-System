@@ -9,14 +9,14 @@ export const RegisterSchema = z.object({
     .max(128, "Password must be at most 128 characters"),
 });
 
-export type RegisterInput = z.infer<typeof RegisterSchema>;
+export type Register = z.infer<typeof RegisterSchema>;
 
 export const LoginSchema = z.object({
   email: z.string().trim().toLowerCase().email("Invalid email address"),
   password: z.string().min(1, "Password is required"),
 });
 
-export type LoginInput = z.infer<typeof LoginSchema>;
+export type Login = z.infer<typeof LoginSchema>;
 
 export const AuthUserSchema = z.object({
   uid: z.string(),
@@ -26,7 +26,22 @@ export const AuthUserSchema = z.object({
 
 export type AuthUser = z.infer<typeof AuthUserSchema>;
 
-export interface AuthPayload {
-  accessToken: string;
-  user: AuthUser;
-}
+export const AuthPayloadSchema = z.object({
+  accessToken: z.string(),
+  user: AuthUserSchema,
+});
+
+export type AuthPayload = z.infer<typeof AuthPayloadSchema>;
+
+export const AuthResponseSchema = z.object({
+  result: z.boolean(),
+  requestId: z.string(),
+  message: z.string(),
+  messageLBL: z.string().optional(),
+  statusCode: z.number().optional(),
+  payload: AuthPayloadSchema,
+});
+
+export const RegisterResponseSchema = AuthResponseSchema;
+export const LoginResponseSchema = AuthResponseSchema;
+export type AuthResponse = z.infer<typeof AuthResponseSchema>;

@@ -10,12 +10,24 @@ export type HealthCheck = z.infer<typeof HealthCheckSchema>;
 export { api_endpoints, HttpMethod } from "./api.endpoints";
 export * as shared_enums from "./shared.enums";
 export type * as api_type from "./api.type";
-export {
+import {
   RegisterSchema,
   LoginSchema,
   AuthUserSchema,
-  type RegisterInput,
-  type LoginInput,
-  type AuthUser,
-  type AuthPayload,
+  AuthPayloadSchema,
+  AuthResponseSchema,
+  RegisterResponseSchema,
+  LoginResponseSchema,
 } from "./auth.schema";
+
+export const authSchema = {
+  RegisterSchema,
+  LoginSchema,
+  AuthUserSchema,
+  AuthPayloadSchema,
+  AuthResponseSchema,
+  RegisterResponseSchema,
+  LoginResponseSchema,
+};
+
+export type * as authTypes from "./auth.schema";

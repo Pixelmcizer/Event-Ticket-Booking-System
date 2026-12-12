@@ -1,15 +1,8 @@
-//library import
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-// file imports
-import { shared_enums } from "@venuza/shared";
+import type { authTypes } from "@venuza/shared";
 
-export interface User {
-  id: string;
-  email: string;
-  name: string | null;
-  role: shared_enums.Role;
-}
+export type User = authTypes.AuthUser;
 
 interface AuthState {
   token: string | null;
