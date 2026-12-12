@@ -25,3 +25,26 @@ export function validateBody(schema: ZodTypeAny) {
     next();
   };
 }
+
+export function validateQuery(schema: ZodTypeAny) {
+  return (
+    req: Request,
+    res: Response<api_type.ApiResponse<Record<string, string[] | undefined>>>,
+    next: NextFunction,
+  ) => {
+    const parsed = schema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        result: false,
+        requestId: crypto.randomUUID(),
+        statusCode: 400,
+        message: "Invalid query parameters",
+        payload: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    res.locals.validatedQuery = parsed.data;
+    next();
+  };
+}

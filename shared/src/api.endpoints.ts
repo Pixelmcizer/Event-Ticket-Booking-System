@@ -21,6 +21,10 @@ export const api_endpoints = {
     REGISTER: { method: HttpMethod.POST, path: "/auth/register" },
     LOGIN: { method: HttpMethod.POST, path: "/auth/login" },
   },
+  EVENT_TYPES: {
+    GET_ALL: { method: HttpMethod.GET, path: "/event-types" },
+    CREATE: { method: HttpMethod.POST, path: "/event-types" },
+  },
   EVENTS: {
     CREATE: { method: HttpMethod.POST, path: "/events" },
     GET_ALL: { method: HttpMethod.GET, path: "/events" },

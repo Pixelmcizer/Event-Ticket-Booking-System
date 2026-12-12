@@ -3,7 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { api_endpoints } from "@venuza/shared";
 import type { api_type, authTypes } from "@venuza/shared";
 import type { AxiosError } from "axios";
-import { strings } from "@/config";
+import { ROUTES, strings } from "@/config";
 import { methods } from "@/services/APIs";
 import { showToast, ToastType, useAuthStore } from "@/store";
 
@@ -27,7 +27,7 @@ export const useRegister = () => {
         type: ToastType.SUCCESS,
         message: strings.auth.createAccountTab,
       });
-      navigate("/", { replace: true });
+      navigate(ROUTES.HOME, { replace: true });
     },
     onError: (err, variables) => {
       showToast({

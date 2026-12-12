@@ -12,6 +12,11 @@ enum Role {
   ADMIN
 }
 
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
 model User {
   uid                   String    @id @default(uuid())
   email                 String    @unique
@@ -24,11 +29,8 @@ model User {
   apiRateLimitUpdatedAt DateTime  @default(now()) @db.Timestamptz
 
   sessions Session[]
+  bookings Booking[]
 }
-
-// this session to keep the access and refresh token for the users,
-// this stores the refresh token of the users and then we can create access token for this
-// and when access_token expire nut refresh_token is available then create a new one
 
 model Session {
   id        String    @id @default(uuid())
@@ -41,4 +43,56 @@ model Session {
   user User @relation(fields: [userId], references: [uid], onDelete: Cascade)
 
   @@index([userId])
+}
+
+model EventType {
+  eventTypeId String    @id @default(uuid())
+  eventType   String    @unique
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  events Event[]
+}
+
+model Event {
+  eventID         String    @id @default(uuid())
+  eventCode       String    @unique
+  eventName       String
+  venue           String
+  ticketPrice     Decimal   @db.Decimal(10, 2)
+  totalTicket     Int
+  availableTicket Int
+  eventTypeId     String
+  eventStartAt    DateTime
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  deletedAt       DateTime?
+
+  eventType EventType @relation(fields: [eventTypeId], references: [eventTypeId])
+  bookings  Booking[]
+
+  @@index([eventTypeId])
+  @@index([eventStartAt])
+  @@index([ticketPrice])
+}
+
+model Booking {
+  bookingId   String        @id @default(uuid())
+  userId      String
+  eventId     String
+  tickets     Int
+  totalPrice  Decimal       @db.Decimal(10, 2)
+  status      BookingStatus @default(CONFIRMED)
+  bookedAt    DateTime      @default(now())
+  cancelledAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  user  User  @relation(fields: [userId], references: [uid], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [eventID], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([eventId])
 }
